@@ -8,19 +8,35 @@ import { getStockValueCents } from "../../lib/alpaca";
 function History({
   snapshots,
   startingBalanceCents,
+  currentValueCents,
 }: {
   snapshots: Snapshot[];
   startingBalanceCents: number;
+  currentValueCents: number;
 }) {
-  const points = snapshots.length
+  const today = todayDate();
+  const recordedPoints = snapshots.map((snapshot) => ({
+    snapshot_date: dateOnly(snapshot.snapshot_date),
+    total_value_cents: snapshot.total_value_cents,
+  }));
+  const currentPoint = {
+    snapshot_date: today,
+    total_value_cents: currentValueCents,
+  };
+  const latestRecordedDate = recordedPoints[recordedPoints.length - 1]?.snapshot_date;
+  const currentPoints =
+    latestRecordedDate === today
+      ? [...recordedPoints.slice(0, -1), currentPoint]
+      : [...recordedPoints, currentPoint];
+  const points = currentPoints.length
     ? [
         {
-          snapshot_date: previousDay(snapshots[0].snapshot_date),
+          snapshot_date: previousDay(currentPoints[0].snapshot_date),
           total_value_cents: startingBalanceCents,
         },
-        ...snapshots,
+        ...currentPoints,
       ]
-    : snapshots;
+    : currentPoints;
   if (points.length < 2)
     return (
       <section className="chart-card">
@@ -100,6 +116,16 @@ function previousDay(value: string) {
   if (Number.isNaN(date.getTime())) return String(value).slice(0, 10);
   date.setUTCDate(date.getUTCDate() - 1);
   return date.toISOString().slice(0, 10);
+}
+function dateOnly(value: string | Date) {
+  return value instanceof Date
+    ? value.toISOString().slice(0, 10)
+    : String(value).slice(0, 10);
+}
+function todayDate() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+  }).format(new Date());
 }
 function realizedGainCents(trades: Portfolio["trades"]) {
   const lots = new Map<string, { quantity: number; unitCost: number }[]>();
@@ -224,6 +250,7 @@ export async function PortfolioView({
       <History
         snapshots={data.snapshots}
         startingBalanceCents={startingBalanceCents}
+        currentValueCents={displayData.cash_cents + invested}
       />
       <Link
         className="text-link"

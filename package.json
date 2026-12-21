@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "test:research-links": "tsx tests/pokemon-research-links.ts",
     "local:supabase": "supabase start",
     "local:dolt": "node scripts/local-dolt.mjs",
     "local:setup": "node scripts/local-setup.mjs",
@@ -39,6 +40,7 @@
     "prettier": "3.9.6",
     "supabase": "^2.116.0",
     "tailwindcss": "4.2.1",
+    "tsx": "^4.23.16",
     "typescript": "5.9.3"
   },
   "type": "module"

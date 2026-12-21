@@ -39,6 +39,7 @@ next-env.d.ts
 /dist/
 /.wrangler/
 /outputs/
+/audit-output/pokemon-research-links.txt
 /work/
 
 !.env.example
@@ -47,3 +48,5 @@ next-env.d.ts
 /.local/
 /supabase/.temp/
 /supabase/.branches/
+
+.migration-backups/

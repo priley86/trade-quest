@@ -8,6 +8,7 @@ export type PokemonProduct = {
   episodeName: string | null;
   episodeReleasedAt: string | null;
   episodeSeriesName: string | null;
+  setCode?: string | null;
   rarity: string | null;
   links: { tcgplayer: string | null; cardmarket: string | null };
   url: string;
@@ -65,6 +66,8 @@ async function amount(v: any, currency = "USD") {
 async function map(c: any): Promise<PokemonProduct | null> {
   const market = c?.prices?.tcg_player?.market_price;
   if (market == null) return null;
+  const rawSetCode =
+    c.episode?.code ?? c.episode?.set_code ?? c.set_code ?? c.episode?.id;
   const cur = c.prices.tcg_player.currency ?? c.currency ?? "USD",
     cm = c.cardmarket ?? {},
     cc = cm.currency ?? c.currency ?? "USD",
@@ -77,6 +80,10 @@ async function map(c: any): Promise<PokemonProduct | null> {
     episodeName: c.episode?.name ?? null,
     episodeReleasedAt: c.episode?.released_at ?? null,
     episodeSeriesName: c.episode?.series?.name ?? null,
+    setCode:
+      typeof rawSetCode === "string" || typeof rawSetCode === "number"
+        ? String(rawSetCode)
+        : null,
     rarity: c.rarity ?? null,
     links: {
       tcgplayer: c.links?.tcgplayer ?? null,

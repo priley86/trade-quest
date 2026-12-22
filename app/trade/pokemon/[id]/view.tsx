@@ -4,6 +4,7 @@ import type { PokemonProduct } from "../../../../lib/tcgplayer";
 import { money } from "../../../../lib/validation";
 import { buyPokemonCard } from "../actions";
 import { HistoryChart } from "../../../portfolio/history-chart";
+import { PokemonResearchLinks } from "../research-links";
 
 export function PokemonDetail({ product }: { product: PokemonProduct }) {
   const [message, setMessage] = useState("");
@@ -107,6 +108,7 @@ export function PokemonDetail({ product }: { product: PokemonProduct }) {
             View Cardmarket data ↗
           </a>
         )}
+        <PokemonResearchLinks product={product} />
       </div>
     </>
   );

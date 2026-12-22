@@ -3,7 +3,6 @@ import { searchPokemon } from "../../../lib/tcgplayer";
 import { money } from "../../../lib/validation";
 import type { PokemonProduct } from "../../../lib/tcgplayer";
 import { PokemonSearchForm } from "./search-form";
-import { PokemonResearchLinks } from "./research-links";
 export async function PokemonBrowser({
   query,
   page,
@@ -36,9 +35,6 @@ export async function PokemonBrowser({
               <p>Market Price</p>
               <strong>{money(p.marketPriceCents)}</strong>
             </Link>
-            <div className="detail-links">
-              <PokemonResearchLinks product={p} />
-            </div>
           </article>
         ))}
       </section>

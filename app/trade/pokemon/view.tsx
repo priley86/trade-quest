@@ -3,6 +3,7 @@ import { searchPokemon } from "../../../lib/tcgplayer";
 import { money } from "../../../lib/validation";
 import type { PokemonProduct } from "../../../lib/tcgplayer";
 import { PokemonSearchForm } from "./search-form";
+import { PokemonResearchLinks } from "./research-links";
 export async function PokemonBrowser({
   query,
   page,
@@ -24,20 +25,21 @@ export async function PokemonBrowser({
       <p className="data-note">{results.source}</p>
       <section className="pokemon-grid">
         {results.products.map((p: PokemonProduct) => (
-          <Link
-            className="pokemon-card"
-            key={p.id}
-            href={`/trade/pokemon/${p.id}`}
-          >
-            <div className="pokemon-image">
-              <img src={p.imageUrl} alt="" />
+          <article className="pokemon-card" key={p.id}>
+            <Link href={`/trade/pokemon/${p.id}`}>
+              <div className="pokemon-image">
+                <img src={p.imageUrl} alt="" />
+              </div>
+              <h2>
+                {p.name} {p.cardCodeNumber && <small>#{p.cardCodeNumber}</small>}
+              </h2>
+              <p>Market Price</p>
+              <strong>{money(p.marketPriceCents)}</strong>
+            </Link>
+            <div className="detail-links">
+              <PokemonResearchLinks product={p} />
             </div>
-            <h2>
-              {p.name} {p.cardCodeNumber && <small>#{p.cardCodeNumber}</small>}
-            </h2>
-            <p>Market Price</p>
-            <strong>{money(p.marketPriceCents)}</strong>
-          </Link>
+          </article>
         ))}
       </section>
       {results.totalPages > 1 && (
